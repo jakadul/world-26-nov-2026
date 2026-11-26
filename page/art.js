@@ -1,0 +1,73 @@
+// Flat drawings for the story cards, one per subject, as inline SVG strings on a 200x100 canvas:
+// big shapes and few words, so each picture still reads when the page is shown small.
+
+const sky = (c1, c2) => `<defs><linearGradient id="g${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="200" height="100" fill="url(#g${c1.slice(1)})"/>`;
+const label = (x, y, text, fill = '#fff', bg = '#c62828', size = 13) =>
+  `<rect x="${x - 3}" y="${y - size}" width="${text.length * size * 0.62 + 6}" height="${size + 5}" rx="2" fill="${bg}"/><text x="${x}" y="${y}" font-family="Liberation Sans" font-weight="700" font-size="${size}" fill="${fill}">${text}</text>`;
+
+const ART = {
+  nukes: () => sky('#0d1b3d', '#28406e') +
+    '<circle cx="168" cy="22" r="10" fill="#f4e7a1"/>' +
+    '<g fill="#cfd8dc"><path d="M88 18 l8 -14 l8 14 v46 h-16z"/><path d="M88 52 l-9 14 h9z"/><path d="M104 52 l9 14 h-9z"/></g>' +
+    '<rect x="70" y="66" width="52" height="10" fill="#4e5b31"/><circle cx="78" cy="80" r="5" fill="#222"/><circle cx="114" cy="80" r="5" fill="#222"/>' +
+    '<g transform="translate(38 50)"><circle r="20" fill="#ffd600"/><circle r="4" fill="#111"/>' +
+    [0, 120, 240].map((a) => `<path d="M0 0 L${17 * Math.cos((a - 30) * Math.PI / 180)} ${17 * Math.sin((a - 30) * Math.PI / 180)} A17 17 0 0 1 ${17 * Math.cos((a + 30) * Math.PI / 180)} ${17 * Math.sin((a + 30) * Math.PI / 180)} Z" fill="#111"/>`).join('') +
+    '<circle r="6" fill="#ffd600"/><circle r="3.5" fill="#111"/></g>' +
+    '<rect y="86" width="200" height="14" fill="#1b2a1b"/><path d="M150 86 l10 -10 l10 10z" fill="#c62828"/>',
+  tariffs: () => sky('#cfe3f3', '#eaf3fa') +
+    '<rect y="78" width="200" height="22" fill="#2f5d7c"/>' +
+    '<g stroke="#00000033">' +
+    '<rect x="8" y="34" width="42" height="40" fill="#c62828"/><rect x="54" y="34" width="42" height="40" fill="#1565c0"/><rect x="100" y="34" width="42" height="40" fill="#2e7d32"/></g>' +
+    '<text x="16" y="60" font-family="Liberation Sans" font-weight="700" font-size="15" fill="#fff">CN</text><text x="63" y="60" font-family="Liberation Sans" font-weight="700" font-size="15" fill="#fff">EU</text><text x="109" y="60" font-family="Liberation Sans" font-weight="700" font-size="15" fill="#fff">BR</text>' +
+    '<circle cx="172" cy="52" r="21" fill="#fff" stroke="#c62828" stroke-width="5"/><text x="172" y="58" text-anchor="middle" font-family="Liberation Sans" font-weight="700" font-size="16" fill="#c62828">20%</text>' +
+    '<path d="M157 37 l30 30" stroke="#c62828" stroke-width="5"/>',
+  eu: () => sky('#0b3a8c', '#1450b4') +
+    Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return `<text x="${70 + Math.cos(a) * 34}" y="${54 + Math.sin(a) * 34}" font-size="14" fill="#ffd600" text-anchor="middle" dominant-baseline="middle">★</text>`; }).join('') +
+    '<circle cx="150" cy="50" r="30" fill="#ffd600" stroke="#b8860b" stroke-width="3"/><text x="150" y="60" font-family="Liberation Sans" font-weight="700" font-size="28" fill="#0b3a8c" text-anchor="middle">€</text>' +
+    '<rect x="118" y="84" width="64" height="8" fill="#0057b7"/><rect x="118" y="92" width="64" height="8" fill="#ffd700"/>',
+  bank: () => sky('#e8f1f8', '#f7fbff') +
+    '<g fill="#1565c0"><rect x="22" y="62" width="22" height="26"/><rect x="52" y="52" width="22" height="36"/><rect x="82" y="40" width="22" height="48"/><rect x="112" y="26" width="22" height="62"/></g>' +
+    '<path d="M18 70 L60 52 L96 44 L136 18" stroke="#c62828" stroke-width="4" fill="none"/><path d="M128 14 l12 3 l-6 10z" fill="#c62828"/>' +
+    label(146, 60, '3.25%', '#fff', '#c62828', 16),
+  depot: () => sky('#3a2b25', '#7a4b2a') +
+    '<circle cx="110" cy="40" r="30" fill="#ff7b00"/><circle cx="96" cy="34" r="20" fill="#ffb300"/><circle cx="125" cy="28" r="16" fill="#ffd54f"/>' +
+    '<path d="M60 20 q20 -20 50 -8 q30 -14 60 4 v20 h-110z" fill="#222" opacity=".8"/>' +
+    '<g fill="#cfd8dc" stroke="#555"><rect x="20" y="58" width="40" height="30" rx="4"/><rect x="66" y="62" width="34" height="26" rx="4"/><rect x="140" y="58" width="44" height="30" rx="4"/></g>' +
+    '<rect y="88" width="200" height="12" fill="#333"/>',
+  virus: () => sky('#fff3e0', '#ffe0b2') +
+    '<g transform="translate(62 50)"><circle r="26" fill="#c62828"/>' + Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<line x1="${Math.cos(a) * 26}" y1="${Math.sin(a) * 26}" x2="${Math.cos(a) * 36}" y2="${Math.sin(a) * 36}" stroke="#c62828" stroke-width="4"/><circle cx="${Math.cos(a) * 37}" cy="${Math.sin(a) * 37}" r="4" fill="#c62828"/>`; }).join('') + '</g>' +
+    '<text x="112" y="58" font-family="Liberation Sans" font-weight="700" font-size="24" fill="#7f0000">12,000+</text>',
+  gavel: () => sky('#efe6d8', '#f8f2e8') +
+    '<g transform="rotate(-30 80 50)"><rect x="40" y="36" width="56" height="22" rx="4" fill="#6d4c41"/><rect x="92" y="44" width="70" height="7" fill="#8d6e63"/></g>' +
+    '<rect x="30" y="80" width="70" height="10" rx="3" fill="#4e342e"/>' +
+    '<path d="M128 84 l26 -30 l26 30z" fill="#fff" stroke="#c62828" stroke-width="3"/><text x="146" y="80" font-family="Liberation Sans" font-weight="700" font-size="12" fill="#c62828">+</text>',
+  gaza: () => sky('#cfc6bb', '#e9e2d8') +
+    '<path d="M30 90 v-40 l14 -8 l6 10 v-16 h22 v54z" fill="#8d8378"/><path d="M110 90 v-30 l18 -14 l14 18 v26z" fill="#6f665c"/>' +
+    '<circle cx="128" cy="28" r="16" fill="#5d5d5d" opacity=".7"/><circle cx="146" cy="20" r="12" fill="#5d5d5d" opacity=".6"/>' +
+    '<path d="M150 60 l8 -14 l8 14z" fill="#ff7b00"/><rect y="90" width="200" height="10" fill="#9e9488"/>',
+  bars: () => sky('#eceff1', '#f7f9fa') +
+    '<rect x="30" y="16" width="140" height="74" fill="#37474f"/>' +
+    Array.from({ length: 7 }, (_, i) => `<rect x="${40 + i * 19}" y="16" width="6" height="74" fill="#cfd8dc"/>`).join('') +
+    label(62, 60, 'LIFE ×8', '#fff', '#c62828', 16),
+  laser: () => sky('#101a33', '#20325a') +
+    '<path d="M20 90 L150 26" stroke="#ff1744" stroke-width="4"/><path d="M20 90 L150 26" stroke="#ff8a80" stroke-width="1.5"/>' +
+    '<rect x="8" y="84" width="30" height="12" fill="#546e7a"/>' +
+    '<g transform="translate(156 24)"><path d="M-18 0 l14 -4 h20 l6 4 l-6 4 h-20z" fill="#9e9e9e"/><path d="M-4 -4 l6 -12 h6 l-4 12z M-4 4 l6 12 h6 l-4 -12z" fill="#757575"/></g>' +
+    '<circle cx="152" cy="25" r="10" fill="#ffab00" opacity=".85"/>',
+  mine: () => sky('#a5d6a7', '#c8e6c9') +
+    '<path d="M0 40 q50 -10 100 0 t100 0 v60 h-200z" fill="#795548"/><path d="M40 52 h120 l-20 40 h-80z" fill="#4e342e"/>' +
+    '<path d="M46 64 h108 l-14 28 h-80z" fill="#4fc3f7"/><path d="M58 72 q10 -4 20 0 t20 0 t20 0 t20 0" stroke="#e1f5fe" stroke-width="2" fill="none"/>',
+  shop: () => sky('#e3f2fd', '#f5faff') +
+    '<rect x="30" y="30" width="140" height="62" fill="#fff" stroke="#90a4ae"/><rect x="30" y="18" width="140" height="18" fill="#00897b"/>' +
+    '<rect x="44" y="46" width="50" height="46" fill="#cfd8dc"/><rect x="106" y="46" width="50" height="30" fill="#cfd8dc"/>' +
+    label(66, 70, 'CLOSED', '#fff', '#c62828', 14),
+  court: () => sky('#eceff1', '#fafafa') +
+    '<path d="M30 34 l70 -24 l70 24z" fill="#90a4ae"/><rect x="30" y="34" width="140" height="6" fill="#78909c"/>' +
+    Array.from({ length: 6 }, (_, i) => `<rect x="${40 + i * 24}" y="42" width="10" height="40" fill="#b0bec5"/>`).join('') +
+    '<rect x="26" y="82" width="148" height="8" fill="#78909c"/>',
+};
+
+export function art(name) {
+  const body = (ART[name] || (() => sky('#ddd', '#eee')))();
+  return `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+}
