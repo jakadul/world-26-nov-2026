@@ -61,6 +61,15 @@ const ART = {
     '<rect x="30" y="30" width="140" height="62" fill="#fff" stroke="#90a4ae"/><rect x="30" y="18" width="140" height="18" fill="#00897b"/>' +
     '<rect x="44" y="46" width="50" height="46" fill="#cfd8dc"/><rect x="106" y="46" width="50" height="30" fill="#cfd8dc"/>' +
     label(66, 70, 'CLOSED', '#fff', '#c62828', 14),
+  tanker: () => sky('#9ec3dc', '#cfe3f1') +
+    '<rect y="66" width="200" height="34" fill="#2f5d7c"/>' +
+    '<path d="M20 64 h120 l-10 16 h-104z" fill="#37474f"/><rect x="110" y="48" width="22" height="16" fill="#eceff1"/><rect x="40" y="56" width="60" height="8" fill="#b0453b"/>' +
+    '<circle cx="70" cy="44" r="16" fill="#ff7b00"/><circle cx="62" cy="36" r="10" fill="#ffb300"/><circle cx="84" cy="26" r="13" fill="#455a64" opacity=".7"/>' +
+    '<g transform="translate(162 74)"><circle r="9" fill="#212121"/>' + [0, 60, 120, 180, 240, 300].map((a) => `<line x1="0" y1="0" x2="${13 * Math.cos(a * Math.PI / 180)}" y2="${13 * Math.sin(a * Math.PI / 180)}" stroke="#212121" stroke-width="3"/>`).join('') + '</g>',
+  flood: () => sky('#b0bec5', '#cfd8dc') +
+    '<path d="M0 60 l40 -40 l30 26 l34 -36 l46 44 l50 -20 v66 h-200z" fill="#78909c"/><path d="M70 46 l34 -36 l14 13 l-12 4z" fill="#eceff1"/>' +
+    '<path d="M0 70 q25 -8 50 0 t50 0 t50 0 t50 0 v30 h-200z" fill="#5c8fb3"/>' +
+    label(64, 92, '4,000 MISSING', '#fff', '#c62828', 13),
   court: () => sky('#eceff1', '#fafafa') +
     '<path d="M30 34 l70 -24 l70 24z" fill="#90a4ae"/><rect x="30" y="34" width="140" height="6" fill="#78909c"/>' +
     Array.from({ length: 6 }, (_, i) => `<rect x="${40 + i * 24}" y="42" width="10" height="40" fill="#b0bec5"/>`).join('') +
