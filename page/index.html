@@ -5,59 +5,58 @@
 <title>The World in One Day — Thursday 26 November 2026</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1024px; height: 1024px; overflow: hidden; background: #f6f1e7; color: #10213a; font-family: "Liberation Sans", Arial, sans-serif; }
-  .strip { display: flex; justify-content: space-between; background: #10213a; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .5px; padding: 5px 12px; }
-  .mast { text-align: center; padding: 4px 0 0; }
-  .mast h1 { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 56px; line-height: 58px; letter-spacing: -1px; color: #10213a; }
-  .deck { text-align: center; color: #b71c1c; font-weight: 700; font-size: 15px; padding: 1px 10px 5px; }
+  body { width: 1024px; height: 1024px; overflow: hidden; background: #f6f1e7; color: #10213a; font-family: "Liberation Sans", Arial, sans-serif; position: relative; }
+  .strip { display: flex; justify-content: space-between; background: #10213a; color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .4px; padding: 5px 12px; }
+  .mast { text-align: center; padding: 2px 0 0; }
+  .mast h1 { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 58px; line-height: 62px; letter-spacing: -1px; }
+  .anchors { text-align: center; color: #b71c1c; font-weight: 700; font-size: 15px; padding: 0 10px 5px; }
   .nums { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 10px; border-top: 2px solid #10213a; border-bottom: 1px solid #10213a; }
   .num { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-right: 1px solid #c9bfae; }
   .num:last-child { border-right: 0; }
-  .num b { font-family: "Poppins ExtraBold", sans-serif; font-size: 22px; color: #b71c1c; white-space: nowrap; }
-  .num span { font-size: 11.5px; line-height: 13px; font-weight: 700; color: #33415c; }
-  .utc { display: flex; align-items: center; margin: 4px 10px 0; background: #10213a; color: #fff; font-size: 11px; font-weight: 700; }
+  .num b { font-family: "Poppins ExtraBold", sans-serif; font-size: 21px; color: #b71c1c; white-space: nowrap; }
+  .num span { font-size: 11.5px; line-height: 12.5px; font-weight: 700; color: #33415c; }
+  .utc { display: flex; align-items: center; justify-content: space-between; margin: 4px 10px 0; background: #10213a; color: #fff; font-size: 12px; font-weight: 700; }
   .utc .lab { background: #b71c1c; padding: 4px 8px; white-space: nowrap; }
-  .utc .ev { padding: 4px 7px; white-space: nowrap; }
-  .utc .ev i { color: #ffd54f; font-style: normal; margin-right: 3px; }
+  .utc .ev { padding: 4px 6px; white-space: nowrap; }
+  .utc .ev i { color: #ffd54f; font-style: normal; margin-right: 4px; }
   .regions { display: flex; gap: 4px; margin: 4px 10px 0; }
-  .regions span { flex: 1; text-align: center; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 0; border-radius: 3px; white-space: nowrap; }
-  .leads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 10px 0; }
-  .card { background: #fff; border: 1px solid #c9bfae; position: relative; overflow: hidden; }
-  .card .pic { height: 84px; position: relative; }
-  .card .pic svg { width: 100%; height: 100%; display: block; }
-  .n { position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: #10213a; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
-  .tag { position: absolute; right: 5px; top: 5px; font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 6px; border-radius: 9px; }
-  .OFFICIAL { background: #2e7d32; } .REPORTED { background: #1f3f7a; } .CLAIM { background: #c62828; }
-  .txt { padding: 4px 8px 5px; }
-  .place { font-size: 10.5px; font-weight: 700; color: #b71c1c; letter-spacing: .3px; }
-  .card h2 { font-size: 21px; line-height: 23px; font-weight: 700; margin: 1px 0 2px; }
-  .card p { font-size: 12.5px; line-height: 15px; color: #26324a; }
-  .src { font-size: 10px; color: #6b7487; margin-top: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 6px 10px 0; }
-  .grid .card .pic { height: 40px; }
-  .grid .card h2 { font-size: 15px; line-height: 17px; }
-  .grid .card p { font-size: 11.5px; line-height: 13.5px; }
-  .grid .n { width: 20px; height: 20px; font-size: 11.5px; }
-  .grid .tag { font-size: 9.5px; padding: 1px 5px; }
-  .also { margin: 6px 10px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; border-top: 2px solid #10213a; padding-top: 3px; }
-  .also h3 { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .4px; margin-bottom: 2px; display: flex; justify-content: space-between; }
-  .b { font-size: 11.5px; line-height: 14.3px; display: flex; gap: 4px; align-items: baseline; }
-  .b .bn { flex: 0 0 18px; height: 15px; border-radius: 50%; background: #10213a; color: #fff; font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .regions span { flex: 1; text-align: center; color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 0; border-radius: 3px; white-space: nowrap; }
+  .card { background: #fff; border: 1px solid #c9bfae; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .pic { position: relative; }
+  .pic svg { width: 100%; height: 100%; display: block; }
+  .n { position: absolute; left: 5px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: #10213a; color: #fff; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+  .txt { padding: 4px 8px 0; flex: 1; }
+  .place { font-size: 11px; font-weight: 700; color: #b71c1c; letter-spacing: .3px; }
+  .card h2 { font-weight: 700; margin: 1px 0 2px; }
+  .card p { color: #26324a; }
+  .meta { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px 5px; }
+  .src { font-size: 10.5px; color: #6b7487; }
+  .tag { font-size: 9.5px; font-weight: 700; padding: 0 4px; border: 1.2px solid; border-radius: 3px; letter-spacing: .3px; line-height: 13px; }
+  .OFFICIAL { color: #2e7d32; } .REPORTED { color: #1f3f7a; } .CLAIM { color: #c62828; }
+  .leads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 6px 10px 0; height: 212px; }
+  .leads .pic { height: 88px; }
+  .leads h2 { font-size: 19px; line-height: 21.5px; }
+  .leads p { font-size: 12.5px; line-height: 15px; }
+  .map .maphead { background: #10213a; color: #fff; font-size: 12.5px; font-weight: 700; padding: 5px 8px; }
+  .map svg { flex: 1; width: 100%; min-height: 0; display: block; background: #cfe3f1; }
+  .mapkey { font-size: 11px; padding: 4px 8px; color: #26324a; display: flex; align-items: center; gap: 4px; }
+  .mapkey .k1 { width: 15px; height: 15px; border-radius: 50%; background: #10213a; color: #fff; font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .mapkey .k2 { width: 8px; height: 8px; border-radius: 50%; background: #b71c1c; display: inline-block; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 7px; margin: 6px 10px 0; }
+  .grid .pic { height: 42px; }
+  .grid h2 { font-size: 16px; line-height: 18.5px; }
+  .grid p { font-size: 12px; line-height: 14px; }
+  .grid .n { width: 22px; height: 22px; font-size: 12.5px; }
+  .also { margin: 6px 10px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; border-top: 2px solid #10213a; padding-top: 3px; }
+  .also h3 { grid-column: 1 / -1; font-size: 12.5px; font-weight: 700; letter-spacing: .4px; margin-bottom: 2px; }
+  .b { font-size: 13.5px; line-height: 18px; display: flex; gap: 5px; align-items: baseline; white-space: nowrap; }
+  .b .bn { flex: 0 0 20px; height: 17px; border-radius: 50%; background: #10213a; color: #fff; font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
   .b em { font-style: normal; font-weight: 700; color: #b71c1c; }
-  .b .t { font-size: 9px; font-weight: 700; color: #fff; padding: 0 4px; border-radius: 6px; margin-left: 2px; }
-  .map { display: flex; flex-direction: column; }
-  .maphead { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 8px 3px; background: #10213a; color: #fff; font-size: 12px; }
-  .maphead span { font-size: 10.5px; color: #ffd54f; font-weight: 700; }
-  .map svg { width: 100%; display: block; flex: 1; }
-  .mapkey { font-size: 10.5px; padding: 3px 8px; color: #26324a; display: flex; align-items: center; gap: 4px; }
-  .mapkey .k1 { width: 14px; height: 14px; border-radius: 50%; background: #10213a; color: #fff; font-size: 8.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-  .mapkey .k2 { width: 7px; height: 7px; border-radius: 50%; background: #b71c1c; display: inline-block; margin-left: 4px; }
-  .foot { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; gap: 8px; }
+  .foot { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; gap: 8px; align-items: stretch; }
   .check { flex: 1; border: 2px solid #b71c1c; background: #fff; display: flex; }
   .check .lab { background: #b71c1c; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 8px; display: flex; align-items: center; text-align: center; line-height: 14px; }
-  .check .body { font-size: 10.5px; line-height: 13px; padding: 3px 7px; color: #26324a; }
-  .legend { width: 250px; font-size: 10px; line-height: 13px; color: #26324a; }
-  .legend b { color: #fff; font-size: 9.5px; padding: 0 4px; border-radius: 6px; }
+  .check .body { font-size: 11px; line-height: 13.5px; padding: 3px 7px; color: #26324a; }
+  .legend { width: 236px; font-size: 10.5px; line-height: 16px; color: #26324a; }
 </style>
 </head>
 <body>

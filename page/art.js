@@ -70,6 +70,36 @@ const ART = {
     '<path d="M0 60 l40 -40 l30 26 l34 -36 l46 44 l50 -20 v66 h-200z" fill="#78909c"/><path d="M70 46 l34 -36 l14 13 l-12 4z" fill="#eceff1"/>' +
     '<path d="M0 70 q25 -8 50 0 t50 0 t50 0 t50 0 v30 h-200z" fill="#5c8fb3"/>' +
     label(64, 92, '4,000 MISSING', '#fff', '#c62828', 13),
+  parade: () => sky('#3d4f66', '#6f8299') +
+    // Rain, skyscrapers, and a grounded parade balloon pinned down under a storm cloud.
+    Array.from({ length: 22 }, (_, i) => `<line x1="${(i * 37) % 200}" y1="${(i * 23) % 40}" x2="${(i * 37) % 200 - 6}" y2="${(i * 23) % 40 + 16}" stroke="#cfd8dc" stroke-width="1.4" opacity=".7"/>`).join('') +
+    '<path d="M10 26 q14 -16 32 -6 q12 -14 30 -2 q16 -6 22 8 z" fill="#263238"/><path d="M60 22 l-6 14 h8 l-8 16 l18 -20 h-8 l6 -10z" fill="#ffd54f"/>' +
+    '<g fill="#1c2733"><rect x="128" y="22" width="18" height="70"/><rect x="150" y="36" width="20" height="56"/><rect x="174" y="14" width="18" height="78"/></g>' +
+    '<g fill="#ffd54f" opacity=".7">' + Array.from({ length: 12 }, (_, i) => `<rect x="${132 + (i % 3) * 20}" y="${40 + Math.floor(i / 3) * 12}" width="4" height="5"/>`).join('') + '</g>' +
+    '<ellipse cx="80" cy="64" rx="34" ry="16" fill="#e53935"/><circle cx="104" cy="56" r="11" fill="#e53935"/><circle cx="108" cy="54" r="2.5" fill="#fff"/>' +
+    '<path d="M58 78 l-6 14 M80 80 v12 M100 76 l6 16" stroke="#eceff1" stroke-width="2"/><rect y="92" width="200" height="8" fill="#37474f"/>' +
+    label(8, 76, 'POSTPONED', '#fff', '#c62828', 12),
+  grainship: () => sky('#8fb3cf', '#c5dbea') +
+    '<rect y="64" width="200" height="36" fill="#2f5d7c"/>' +
+    '<path d="M18 62 h140 l-12 20 h-118z" fill="#3e4c59"/><rect x="128" y="44" width="22" height="18" fill="#eceff1"/>' +
+    '<path d="M34 62 l14 -14 l14 14z M66 62 l14 -14 l14 14z M98 62 l14 -14 l14 14z" fill="#e0b84f"/>' +
+    '<circle cx="146" cy="40" r="13" fill="#ff7b00"/><circle cx="140" cy="32" r="8" fill="#ffb300"/><circle cx="160" cy="22" r="12" fill="#455a64" opacity=".7"/>' +
+    label(10, 78, '100,000 t GRAIN', '#fff', '#c62828', 12),
+  syringe: () => sky('#e8f5e9', '#f6fbf6') +
+    '<g transform="rotate(-20 100 50)"><rect x="40" y="42" width="96" height="18" rx="3" fill="#fff" stroke="#546e7a" stroke-width="2.5"/><rect x="44" y="45" width="60" height="12" fill="#81c784"/>' +
+    '<rect x="136" y="47" width="14" height="8" fill="#546e7a"/><rect x="150" y="50" width="28" height="2.5" fill="#546e7a"/><rect x="24" y="38" width="16" height="26" rx="2" fill="#546e7a"/></g>' +
+    '<path d="M150 16 q8 -10 16 0 q8 -10 16 0 q0 12 -16 22 q-16 -10 -16 -22z" fill="#c62828"/>' +
+    label(14, 92, 'TWICE A YEAR', '#fff', '#2e7d32', 12),
+  passport: () => sky('#e3eaf5', '#f5f8fc') +
+    '<rect x="26" y="18" width="52" height="70" rx="5" fill="#7b1f2b"/><circle cx="52" cy="46" r="11" fill="none" stroke="#e0b84f" stroke-width="2.5"/><rect x="38" y="66" width="28" height="3" fill="#e0b84f"/>' +
+    '<path d="M98 58 h36" stroke="#1f3f7a" stroke-width="5"/><path d="M130 48 l14 10 l-14 10z" fill="#1f3f7a"/>' +
+    '<path d="M154 80 v-48" stroke="#c62828" stroke-width="5"/><path d="M144 72 l10 12 l10 -12z" fill="#c62828"/>' +
+    label(100, 96, '77,000', '#fff', '#c62828', 12),
+  envoy: () => sky('#eef3f7', '#f9fbfc') +
+    '<rect x="16" y="24" width="70" height="46" fill="#009c3b"/><path d="M51 30 l30 17 l-30 17 l-30 -17z" fill="#ffdf00"/><circle cx="51" cy="47" r="9" fill="#002776"/>' +
+    '<rect x="114" y="24" width="70" height="46" fill="#74acdf"/><rect x="114" y="39" width="70" height="16" fill="#fff"/><circle cx="149" cy="47" r="5" fill="#f6b40e"/>' +
+    '<path d="M90 40 l10 8 l-10 8 M110 40 l-10 8 l10 8" stroke="#c62828" stroke-width="4" fill="none"/>' +
+    label(56, 92, 'ENVOY RECALLED', '#fff', '#c62828', 12),
   court: () => sky('#eceff1', '#fafafa') +
     '<path d="M30 34 l70 -24 l70 24z" fill="#90a4ae"/><rect x="30" y="34" width="140" height="6" fill="#78909c"/>' +
     Array.from({ length: 6 }, (_, i) => `<rect x="${40 + i * 24}" y="42" width="10" height="40" fill="#b0bec5"/>`).join('') +
